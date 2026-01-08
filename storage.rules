@@ -1,0 +1,50 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Existing rules - keep these
+    match /institutions/{institutionId}/{filePath=**} {
+      allow read, write: if true;
+    }
+    
+    match /profile_pictures/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Home page images
+    match /home/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // About page images
+    match /about/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Projects images
+    match /projects/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Services images
+    match /services/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Testimonials images
+    match /testimonials/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // General content images
+    match /content/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

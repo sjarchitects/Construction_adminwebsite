@@ -1,0 +1,36 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    
+    "about": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    
+    "services": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    
+    "projects": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    
+    "testimonials": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    
+    "contacts": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    
+    "packages": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}
